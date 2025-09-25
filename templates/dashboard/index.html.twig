@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+    <h1> Dashboard Admin</h1>
+
+    <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+        <div style="background: #e0f7fa; padding: 1rem; border-radius: 10px;">
+            <h2>{{ total_children }}</h2>
+            <p>Enfants inscrits</p>
+        </div>
+        <div style="background: #c8e6c9; padding: 1rem; border-radius: 10px;">
+            <h2>{{ todaysPresences is defined ? todaysPresences|length : 0 }}</h2>
+            <p>Présents aujourd'hui</p>
+        </div>
+    </div>
+
+    <h3> Derniers enfants présents aujourd'hui</h3>
+    <ul>
+        {% if todaysPresences is defined and todaysPresences|length > 0 %}
+            {% for presence in todaysPresences %}
+                <li>
+                    {{ presence.child.firstname }} {{ presence.child.name }}
+                    — {{ presence.dateTime|date('H:i') }}
+                </li>
+            {% endfor %}
+        {% else %}
+            <li>Aucune présence enregistrée aujourd'hui.</li>
+        {% endif %}
+    </ul>
+
+    <hr>
+
+    <h3> Accès rapides</h3>
+    <ul>
+        <li><a href="{{ path('app_child_index') }}">Liste des enfants</a></li>
+        {% if children is defined and children|length > 0 %}
+            {% for child in children %}
+                <li>
+                    <a href="{{ path('app_child_show', {'id': child.id}) }}">
+                        Présences de {{ child.firstname }}
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_child_calendar', {'id': child.id}) }}">
+                        Calendrier de {{ child.firstname }}
+                    </a>
+                </li>
+            {% endfor %}
+        {% else %}
+            <li>Aucun enfant lié à votre compte.</li>
+        {% endif %}
+    </ul>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('style/dashboard.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/dashboard.js') }}"></script>
+{% endblock %}
+{% block importmap %}
+    {{ importmap('dashboard') }}
+{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('style/dashboard.css') }}">
+{% endblock %}
+
+
+

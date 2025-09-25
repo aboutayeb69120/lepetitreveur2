@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des enfants{% endblock %}
+
+{% block body %}
+<h1>Liste des enfants</h1>
+
+<a href="{{ path('child_index') }}" class="btn btn-primary mb-3">Ajouter un enfant</a>
+
+
+{% if app.user and is_granted('ROLE_ADMIN') %}
+    <div class="alert alert-info">
+        Vous pouvez ajouter, modifier ou supprimer des enfants. Les parents sont automatiquement associés à l'enfant.
+    </div>
+{% endif %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Date de naissance</th>
+            <th>Parents</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for child in children %}
+        <tr>
+            <td>{{ child.firstname }}</td>
+            <td>{{ child.name }}</td>
+            <td>{{ child.birthday ? child.birthday|date('d/m/Y') : '' }}</td>
+            <td>
+                {% for parent in child.users %}
+                    {{ parent.firstname }} {{ parent.name }}<br>
+                {% else %}
+                    <em>Aucun parent</em>
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{{ path('child_edit', {id: child.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+
+                <form method="post" action="{{ path('child_delete', {id: child.id}) }}" style="display:inline-block" onsubmit="return confirm('Supprimer cet enfant ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ child.id) }}">
+                    <button class="btn btn-sm btn-danger" type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5">Aucun enfant trouvé.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // JavaScript pour la confirmation de suppression
+        document.querySelectorAll('form[onsubmit]').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                if (!confirm('Êtes-vous sûr de vouloir supprimer cet enfant ?')) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+{% endblock %}

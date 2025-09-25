@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Présences{% endblock %}
+
+{% block body %}
+    <h1>Présences</h1>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Enfant</th>
+                <th>Date & Heure</th>
+                <th>Présent</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for presence in presences %}
+            <tr>
+                <td>
+                    {{ presence.child ? presence.child.firstname ~ ' ' ~ presence.child.name : 'Non renseigné' }}
+                </td>
+                <td>{{ presence.dateTime ? presence.dateTime|date('Y-m-d H:i:s') : 'N/A' }}</td>
+                <td>{{ presence.present ? 'Oui' : 'Non' }}</td>
+                <td>
+                    <a href="{{ path('app_presence_show', {'id': presence.id}) }}"><i class="fa-solid fa-eye"></i></a> |
+                    <a href="{{ path('app_presence_edit', {'id': presence.id}) }}"><i class="fa-solid fa-pen-to-square"></i></a>
+                    <form method="post" action="{{ path('app_presence_delete', {'id': presence.id}) }}" style="display:inline;" onsubmit="return confirm('Supprimer cette présence ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ presence.id) }}">
+                        <button class="btn btn-link p-0 m-0 align-baseline"><i class="fa-solid fa-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Aucune présence enregistrée.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="btn btn-primary" href="{{ path('app_presence_new') }}">Créer une nouvelle présence</a>
+
+    <hr>
+    <h3>📈 Fréquentation cette semaine</h3>
+    <canvas id="weeklyChart" width="400" height="150"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('weeklyChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ chartData.labels|json_encode|raw }},
+                datasets: [{
+                    label: 'Présences par jour',
+                    data: {{ chartData.data|json_encode|raw }},
+                    backgroundColor: '#4caf50'
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un utilisateur{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: url('{{ asset('images/creche-background.png') }}') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .form-container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        max-width: 800px;
+        margin: 2rem auto;
+    }
+</style>
+
+<div class="form-container">
+    <h1 class="mb-4 text-center">Créer un nouvel utilisateur</h1>
+
+    {{ form_start(form) }}
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            {{ form_label(form.name) }}
+            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.name) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.firstname) }}
+            {{ form_widget(form.firstname, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.firstname) }}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.birthday) }}
+        {{ form_widget(form.birthday, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.birthday) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.adress) }}
+        {{ form_widget(form.adress, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.adress) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.phonenumber) }}
+        {{ form_widget(form.phonenumber, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.phonenumber) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.email) }}
+        {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.email) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.password) }}
+        {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.password) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.role) }}
+        {{ form_widget(form.role, {'attr': {'class': 'form-select'}}) }}
+        {{ form_errors(form.role) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.activities) }}
+        {{ form_widget(form.activities, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.activities) }}
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-success">💾 Enregistrer</button>
+        <a href="{{ path('app_user_index') }}" class="btn btn-secondary ms-2">↩ Retour à la liste</a>
+    </div>
+
+    {{ form_end(form) }}
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,59 @@
+{% block menu %}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ path('home') }}">Le Petit Réveur</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ path('home') }}">Accueil</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_activities_index') }}">Activités</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_dashboard') }}">Dashboard</a>
+          </li>
+        
+
+        
+        {% if is_granted('ROLE_PARENT') %}
+    <li><a href="{{ path('app_parent_dashboard') }}">👨‍👩‍👧‍👦 Espace Parent</a></li>
+{% endif %}
+        {#% if is_granted('ROLE_ADMIN') %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_admin_dashboard') }}">👨‍💼 Espace Admin</a>
+            </li>
+        {% endif %#}
+        
+        {#% if is_granted('ROLE_USER') %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_user_index') }}">👤 Utilisateurs</a>
+            </li>
+        {% endif %#} 
+
+    
+        
+        {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_logout') }}">Se déconnecter</a>
+            </li>
+        {% else %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_login') }}">Se connecter</a>
+            </li>
+          
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+

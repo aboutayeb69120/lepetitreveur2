@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+
+
+<div class="container-home">
+    <h1 class="text-center mb-5"> Bienvenue sur votre crèche Le Petit Rêveur</h1>
+        
+       <div class="row justify-content-center">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title"> Gestion des enfants</h5>
+                    <p class="card-text">Ajouter, modifier ou consulter les fiches des enfants.</p>
+                    <a href="{{ path('child_index') }}" class="btn btn-primary">Voir les enfants</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title"> Utilisateurs</h5>
+                    <p class="card-text">Liste des utilisateurs associés aux enfants.</p>
+                    <a href="{{ path('app_user_index') }}" class="btn btn-secondary">Voir les utilisateurs</a>
+                </div>
+            </div>
+
+            
+        
+       
+                    
+                    
+                    {# 
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title"> Groupes</h5>
+                    <p class="card-text">Organisez les enfants par groupe.</p>
+                    <a href="{{ path('app_groupe_index') }}" class="btn btn-success">Voir les groupes</a>
+                </div>
+                </div>
+        #}
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block stylesheets %}
+    <style>
+        .container-home {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background:('public\image\bg-ecf5.jpg');
+        }
+        .card {
+            border-radius: 10px;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+        .card-text {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+    </style>
+{% endblock %}
+
+
+
+
+
+

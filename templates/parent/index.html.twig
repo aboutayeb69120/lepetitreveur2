@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Parent{% endblock %}
+
+{% block body %}
+    <div class="container-home">
+        <h1 class="home-title">Bienvenue {{ user.firstname }} </h1>
+
+        <h3> Mes enfants</h3>
+        <ul>
+            {% for child in children %}
+                <li>{{ child.firstname }} {{ child.name }}</li>
+            {% else %}
+                <li>Aucun enfant enregistré.</li>
+            {% endfor %}
+        </ul>
+
+        <h3> Activités prévues</h3>
+        <ul>
+            {% for activity in activities %}
+                <li>{{ activity.nameofactivity }} - {{ activity.activitydate|date('d/m/Y') }}</li>
+            {% else %}
+                <li>Aucune activité à venir.</li>
+            {% endfor %}
+        </ul>
+
+        <h3> Documents envoyés</h3>
+        <ul>
+            {% for doc in documents %}
+                <li>
+                    {{ doc.filename }} - {{ doc.dateTime|date('d/m/Y H:i') }}
+                    <a href="{{ asset('uploads/documents/' ~ doc.filename) }}" target="_blank">📥 Voir</a>
+                </li>
+            {% else %}
+                <li>Aucun document envoyé.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
+{% block stylesheets %}
+    <style>
+        .container-home {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .home-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h3 {
+            margin-top: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+    </style>
+{% endblock %}

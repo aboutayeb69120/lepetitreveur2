@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activities{% endblock %}
+
+{% block body %}
+    <h1>Activities</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ activity.id }}</td>
+            </tr>
+            <tr>
+                <th>Nameofactivity</th>
+                <td>{{ activity.nameofactivity }}</td>
+            </tr>
+            <tr>
+                <th>Descriptionoftheactivity</th>
+                <td>{{ activity.descriptionoftheactivity }}</td>
+            </tr>
+            <tr>
+                <th>Activitydate</th>
+                <td>{{ activity.activitydate ? activity.activitydate|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_activities_index') }}"><i class="fa-solid fa-arrow-rotate-left"></i></a>
+
+    <a href="{{ path('app_activities_edit', {'id': activity.id}) }}"><i class="fa-solid fa-pen-to-square"></i></a>
+
+    {{ include('activities/_delete_form.html.twig') }}
+{% endblock %}
